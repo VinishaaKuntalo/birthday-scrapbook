@@ -215,6 +215,19 @@ a{color:#F2D28B}a:hover{color:#fff}
 </div>
 </section>
 
+<section style="position:relative; overflow:hidden; padding:40px 0 70px">
+<p class="sc rv" style="--rot:-2deg; margin:0 0 6px; text-align:center; font-size:clamp(28px, 7vw, 40px); color:#F3E6DA">frame by frame</p>
+<p class="lab" style="margin:0 0 22px; text-align:center; font-size:10px; color:#E7C9C2">swipe the film &#8594;</p>
+<div class="rv" style="--rot:0deg; position:relative; max-width:560px; margin:0 auto">
+<span class="stk" style="left:2%; top:-34px; width:15%; --r:-10deg; z-index:3" aria-hidden="true"><svg viewBox="0 0 100 100" width="100%" height="100%"><use href="#k-bbow"></use></svg></span>
+<span class="stk bob" style="right:2%; bottom:-30px; width:12%; z-index:3" aria-hidden="true"><svg viewBox="0 0 100 100" width="100%" height="100%"><use href="#k-fstar"></use></svg></span>
+<div style="background:#1A0A0D; padding:16px 0; box-shadow:0 14px 28px rgba(0,0,0,.5); transform:rotate(-1deg)">
+<div style="height:8px; margin:0 0 8px; background:repeating-linear-gradient(90deg,transparent 0 6px,#F1E4CF 6px 16px,transparent 16px 24px); opacity:.85"></div>
+<div style="display:flex; gap:8px; overflow-x:auto; padding:0 14px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none"><span class="fframe" style="flex:0 0 auto; width:min(150px,38vw); aspect-ratio:3/4; background:#0E0507; padding:4px; box-sizing:border-box; position:relative; scroll-snap-align:center"><img src="assets/ba519d1f6b6c6080180177abafabfe84.jpg" alt="graduation" loading="lazy" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 25%; filter:sepia(.18) saturate(1.1) contrast(1.05); cursor:zoom-in"><span style="position:absolute; left:8px; bottom:6px; font:600 10px Jost,sans-serif; letter-spacing:.12em; color:#F6D98A">1A</span></span><span class="fframe" style="flex:0 0 auto; width:min(150px,38vw); aspect-ratio:3/4; background:#0E0507; padding:4px; box-sizing:border-box; position:relative; scroll-snap-align:center"><img src="assets/cc2a30ec855b052142209e5aceb5d05c.jpg" alt="the long ride" loading="lazy" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 32%; filter:sepia(.18) saturate(1.1) contrast(1.05); cursor:zoom-in"><span style="position:absolute; left:8px; bottom:6px; font:600 10px Jost,sans-serif; letter-spacing:.12em; color:#F6D98A">2A</span></span><span class="fframe" style="flex:0 0 auto; width:min(150px,38vw); aspect-ratio:3/4; background:#0E0507; padding:4px; box-sizing:border-box; position:relative; scroll-snap-align:center"><img src="assets/e27a5a4a60a6ace33359facad17c33b4.jpg" alt="coffee first" loading="lazy" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 28%; filter:sepia(.18) saturate(1.1) contrast(1.05); cursor:zoom-in"><span style="position:absolute; left:8px; bottom:6px; font:600 10px Jost,sans-serif; letter-spacing:.12em; color:#F6D98A">3A</span></span><span class="fframe" style="flex:0 0 auto; width:min(150px,38vw); aspect-ratio:3/4; background:#0E0507; padding:4px; box-sizing:border-box; position:relative; scroll-snap-align:center"><img src="assets/f869f74319228df4f403a45bd8c7eaa3.jpg" alt="fitting room" loading="lazy" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 14%; filter:sepia(.18) saturate(1.1) contrast(1.05); cursor:zoom-in"><span style="position:absolute; left:8px; bottom:6px; font:600 10px Jost,sans-serif; letter-spacing:.12em; color:#F6D98A">4A</span></span><span class="fframe" style="flex:0 0 auto; width:min(150px,38vw); aspect-ratio:3/4; background:#0E0507; padding:4px; box-sizing:border-box; position:relative; scroll-snap-align:center"><img src="assets/85d0f033975f3b324fb2833cefb0dcd1.jpg" alt="never growing up" loading="lazy" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 40%; filter:sepia(.18) saturate(1.1) contrast(1.05); cursor:zoom-in"><span style="position:absolute; left:8px; bottom:6px; font:600 10px Jost,sans-serif; letter-spacing:.12em; color:#F6D98A">5A</span></span></div>
+<div style="height:8px; margin:8px 0 0; background:repeating-linear-gradient(90deg,transparent 0 6px,#F1E4CF 6px 16px,transparent 16px 24px); opacity:.85"></div>
+</div></div>
+</section>
+
 <section style="position:relative; overflow:hidden; padding:40px 18px 56px">
 <div class="rv pp" style="--rot:-1.5deg; position:relative; max-width:380px; margin:0 auto; padding:30px 22px 26px; box-shadow:0 20px 36px rgba(0,0,0,.45); text-align:center">
 <span class="wt wt1" style="left:50%; top:-11px; margin-left:-37px"></span>
@@ -334,10 +347,11 @@ class Component extends DCLogic {
       document.body.appendChild(box); this.lbox = box;
       this.root.addEventListener('click', (e) => {
         const im = e.target && e.target.closest && e.target.closest('img');
-        if (!im || !im.closest('.pol') || im.closest('.flip') || im.closest('button')) return;
-        const cap = im.closest('.pol').querySelector('.pcap');
+        const hold = im && im.closest('.pol, .fframe');
+        if (!im || !hold || im.closest('.flip') || im.closest('button')) return;
+        const cap = hold.querySelector('.pcap');
         box.querySelector('img').src = im.currentSrc || im.src; box.querySelector('img').alt = im.alt || '';
-        box.querySelector('figcaption').textContent = cap ? cap.textContent.trim() : '';
+        box.querySelector('figcaption').textContent = cap ? cap.textContent.trim() : (im.alt || '');
         box.hidden = false; box.style.display = 'flex';
       });
       this.root.querySelectorAll('.pol img').forEach((im) => { if (!im.closest('.flip')) im.style.cursor = 'zoom-in'; });

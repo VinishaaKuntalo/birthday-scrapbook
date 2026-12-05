@@ -13,6 +13,9 @@
 body{margin:0;background:#5C141F}
 a{color:#F2D28B}a:hover{color:#fff}
 .sb{position:relative;overflow-x:hidden;color:#F3E6DA;background:#5C141F url(assets/6efa765a525a3641bfe7fed4962ec4ea.jpg) repeat;background-size:900px 900px;font-family:"Cormorant Garamond",Georgia,serif}
+.playbtn{margin:18px auto 0;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 28px;border:2px solid #F6D98A;border-radius:999px;background:linear-gradient(#E9BE52,#C9962F);color:#3B1A1F;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 0 0 0 rgba(233,190,82,.7),0 8px 18px rgba(0,0,0,.4);animation:playglow 1.8s ease-out infinite;-webkit-tap-highlight-color:transparent}
+.playbtn:active{transform:scale(.97)}
+@keyframes playglow{0%{box-shadow:0 0 0 0 rgba(233,190,82,.75),0 8px 18px rgba(0,0,0,.4)}70%,100%{box-shadow:0 0 0 18px rgba(233,190,82,0),0 8px 18px rgba(0,0,0,.4)}}
 .pp{background:#F6EFE2 url(assets/4eb74bde43f8ed8e1b3d7d9c45b417c8.jpg) repeat;background-size:360px 360px}
 .sc{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:400}
 .lab{font-family:Jost,Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.28em}
@@ -259,14 +262,14 @@ a{color:#F2D28B}a:hover{color:#fff}
 <rect x="22" y="18" width="196" height="62" rx="6" fill="#FBF4E4" stroke="#B3122B" stroke-width="2"></rect>
 <text x="120" y="38" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#B3122B">side A</text>
 <line x1="38" y1="46" x2="202" y2="46" stroke="#B3122B" stroke-opacity=".4" stroke-width="1.5"></line>
-<text x="120" y="64" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#3B1A1F">{{tapeLabel}}</text>
+<text x="120" y="64" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#3B1A1F" textLength="150" lengthAdjust="spacingAndGlyphs">for Prathap, from Vinishaa</text>
 <rect x="64" y="92" width="112" height="40" rx="8" fill="#3B1A1F"></rect>
 <g class="reel" style="animation-play-state:{{reelState}}"><circle cx="90" cy="112" r="13" fill="#F6EBD3"></circle><circle cx="90" cy="112" r="4" fill="#3B1A1F"></circle><line x1="90" y1="103" x2="90" y2="121" stroke="#3B1A1F" stroke-width="3" transform="rotate(0 90 112)"></line><line x1="90" y1="103" x2="90" y2="121" stroke="#3B1A1F" stroke-width="3" transform="rotate(60 90 112)"></line><line x1="90" y1="103" x2="90" y2="121" stroke="#3B1A1F" stroke-width="3" transform="rotate(120 90 112)"></line></g>
 <g class="reel" style="animation-play-state:{{reelState}}"><circle cx="150" cy="112" r="13" fill="#F6EBD3"></circle><circle cx="150" cy="112" r="4" fill="#3B1A1F"></circle><line x1="150" y1="103" x2="150" y2="121" stroke="#3B1A1F" stroke-width="3" transform="rotate(0 150 112)"></line><line x1="150" y1="103" x2="150" y2="121" stroke="#3B1A1F" stroke-width="3" transform="rotate(60 150 112)"></line><line x1="150" y1="103" x2="150" y2="121" stroke="#3B1A1F" stroke-width="3" transform="rotate(120 150 112)"></line></g>
 <circle cx="16" cy="134" r="3" fill="#C9A24B"></circle><circle cx="224" cy="134" r="3" fill="#C9A24B"></circle><circle cx="16" cy="16" r="3" fill="#C9A24B"></circle><circle cx="224" cy="16" r="3" fill="#C9A24B"></circle>
 </svg>
 </button>
-<p class="sc" style="margin:16px 0 0; font-size:26px; color:#F3E6DA">{{voiceBtn}}</p>
+<button class="playbtn" onClick="{{ toggleVoice }}" aria-label="Play or pause the voice note"><span aria-hidden="true">{{voiceIcon}}</span> {{voiceBtn}}</button>
 <p class="lab" style="margin:6px 0 0; font-size:10px; color:#E7C9C2">{{voiceHint}}</p>
 </div>
 </section>
@@ -402,7 +405,7 @@ class Component extends DCLogic {
       flipATf: this.state.fA ? 'rotateY(180deg)' : 'rotateY(0deg)', flipBTf: this.state.fB ? 'rotateY(180deg)' : 'rotateY(0deg)',
       onWish: this.onWish, wishOpen: this.state.cake < 1, hasWish: this.state.cake >= 1 && !!this.state.wishText, wish: this.state.wishText,
       toggleVoice: this.toggleVoice, reelState: this.state.playing ? 'running' : 'paused',
-      voiceBtn: this.props.voiceUrl ? (this.state.playing ? 'pause' : 'press play') : 'press play',
+      voiceIcon: this.state.playing ? '\u275A\u275A' : '\u25B6', voiceBtn: this.props.voiceUrl ? (this.state.playing ? 'pause' : 'press play') : 'press play',
       voiceHint: this.props.voiceUrl ? 'a little message for you' : '[voice note goes here]',
       burst: this.burst, cakeTap: this.cakeTap, blown: this.state.cake >= 1, cut: this.state.cake >= 2,
       flameOp: this.state.cake >= 1 ? 0 : 1, eyeOp: this.state.cake >= 1 ? 0 : 1, eyeHappyOp: this.state.cake >= 1 ? 1 : 0, sliceTf: this.state.cake >= 2 ? 'translate(34px, 14px) rotate(9deg)' : 'translate(0,0)',

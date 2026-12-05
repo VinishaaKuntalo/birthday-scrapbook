@@ -407,7 +407,7 @@ class Component extends DCLogic {
       flipATf: this.state.fA ? 'rotateY(180deg)' : 'rotateY(0deg)', flipBTf: this.state.fB ? 'rotateY(180deg)' : 'rotateY(0deg)',
       onWish: this.onWish, wishOpen: this.state.cake < 1, hasWish: this.state.cake >= 1 && !!this.state.wishText, wish: this.state.wishText,
       toggleVoice: this.toggleVoice, reelState: this.state.playing ? 'running' : 'paused',
-      voiceIcon: this.state.playing ? '\u275A\u275A' : '\u25B6', voiceBtn: this.props.voiceUrl ? (this.state.playing ? 'pause' : 'press play') : 'press play',
+      voiceIcon: this.state.playing ? '\u275A\u275A' : '\u25B6', voiceBtn: this.props.voiceUrl ? (this.state.playing ? 'pause' : 'play') : 'play',
       voiceHint: this.props.voiceUrl ? 'a little message for you' : '[voice note goes here]',
       burst: this.burst, cakeTap: this.cakeTap, blown: this.state.cake >= 1, cut: this.state.cake >= 2,
       flameOp: this.state.cake >= 1 ? 0 : 1, eyeOp: this.state.cake >= 1 ? 0 : 1, eyeHappyOp: this.state.cake >= 1 ? 1 : 0, sliceTf: this.state.cake >= 2 ? 'translate(34px, 14px) rotate(9deg)' : 'translate(0,0)',
